@@ -78,3 +78,4 @@ public class LoteFresco extends Lote implements Perecible {
         this.tipoHielo = tipoHielo;
     }
 }
+//

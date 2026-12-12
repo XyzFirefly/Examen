@@ -76,3 +76,4 @@ public class LoteCongelado extends Lote {
         this.metodoCongelado = metodoCongelado;
     }
 }
+//

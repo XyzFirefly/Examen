@@ -86,3 +86,4 @@ public class LoteAhumado extends Lote implements Perecible {
     }
 }
 
+//
