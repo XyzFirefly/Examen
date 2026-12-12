@@ -10,6 +10,7 @@ module org.example.pescafisch.pescafisch {
     requires org.kordamp.bootstrapfx.core;
     requires eu.hansolo.tilesfx;
     requires com.almasb.fxgl.all;
+    requires java.sql;
 
     opens org.example.pescafisch.pescafisch to javafx.fxml;
     opens org.example.pescafisch.pescafisch.Controller to javafx.fxml;
