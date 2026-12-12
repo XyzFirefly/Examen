@@ -2,6 +2,7 @@ package org.example.pescafisch.pescafisch.Controller;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.scene.control.cell.PropertyValueFactory;
 
 public class PrincipalController {
 
@@ -21,7 +22,10 @@ public class PrincipalController {
     private TableColumn colCodigo, colTipo, colAlmacen, colEstado, colCosto;
 
     public void initialize(){
-        cmbTipo.getItems().addAll("");
+        cmbTipo.getItems().addAll("Congelado", "Fresco", "Ahumado");
+
+        colCodigo.setCellValueFactory(new PropertyValueFactory<>("codigo"));
+        colTipo.setCellValueFactory();
 
     }
 

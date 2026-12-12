@@ -84,14 +84,12 @@ public abstract class Lote {
     private Almacen almacen;
 
     /** Constructor para registrar un lote nuevo: siempre parte en RECIBIDO. */
-    protected Lote(String codigo, Especie especie, double pesoKg,
-                   LocalDate fechaIngreso, Almacen almacen) {
+    protected Lote(String codigo, Especie especie, double pesoKg, LocalDate fechaIngreso, Almacen almacen) {
         this(codigo, especie, pesoKg, fechaIngreso, Estado.RECIBIDO, almacen);
     }
 
     /** Constructor completo, pensado para cuando el DAO lee un lote de la BD. */
-    protected Lote(String codigo, Especie especie, double pesoKg,
-                   LocalDate fechaIngreso, Estado estado, Almacen almacen) {
+    protected Lote(String codigo, Especie especie, double pesoKg, LocalDate fechaIngreso, Estado estado, Almacen almacen) {
         this.codigo = codigo;
         this.especie = especie;
         this.pesoKg = pesoKg;
