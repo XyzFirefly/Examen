@@ -1,21 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.ComboBox?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.TableColumn?>
-<?import javafx.scene.control.TableView?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Region?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 
-<BorderPane prefHeight="520.0" prefWidth="820.0" styleClass="root-pane"
-            xmlns="http://javafx.com/javafx/17.0.12"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="org.example.pescafisch.pescafisch.Controller.PrincipalController">
+<BorderPane prefHeight="520.0" prefWidth="820.0" styleClass="root-pane" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.pescafisch.pescafisch.Controller.PrincipalController">
 
 
    <top>
@@ -40,7 +29,7 @@
                   <Label text="Tipo:" />
                   <ComboBox fx:id="cmbTipo" prefWidth="150.0" />
                   <Region HBox.hgrow="ALWAYS" />
-                  <Button fx:id="btnNuevo" mnemonicParsing="false" styleClass="btn-primario" text="+ Nuevo Lote" />
+                  <Button fx:id="btnNuevo" mnemonicParsing="false" styleClass="btn-primario" text="+ Agregar Nuevo Lote" />
                </children>
             </HBox>
          </children>
@@ -54,7 +43,7 @@
             <Insets bottom="10.0" left="20.0" right="20.0" top="5.0" />
          </padding>
          <children>
-            <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
+            <TableView fx:id="tablaPeces" VBox.vgrow="ALWAYS">
                <columns>
                   <TableColumn fx:id="colCodigo" prefWidth="110.0" text="Código" />
                   <TableColumn fx:id="colTipo" prefWidth="120.0" text="Tipo" />
