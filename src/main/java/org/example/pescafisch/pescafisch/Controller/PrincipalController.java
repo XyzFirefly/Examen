@@ -20,7 +20,10 @@ public class PrincipalController {
     @FXML
     private TableColumn colCodigo, colTipo, colAlmacen, colEstado, colCosto;
 
+    public void initialize(){
+        cmbTipo.getItems().addAll("");
 
+    }
 
 
 

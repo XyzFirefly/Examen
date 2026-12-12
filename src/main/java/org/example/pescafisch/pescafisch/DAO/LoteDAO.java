@@ -1,4 +1,4 @@
 package org.example.pescafisch.pescafisch.DAO;
 
-public interface LoteDAO {
+public class LoteDAO {
 }
