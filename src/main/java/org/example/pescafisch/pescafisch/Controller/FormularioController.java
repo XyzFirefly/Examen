@@ -1,6 +1,6 @@
 package org.example.pescafisch.pescafisch.Controller;
 
-import com.almasb.fxgl.app.MenuItem;
+import javafx.scene.control.MenuItem;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -12,14 +12,13 @@ import java.io.IOException;
 
 public class FormularioController {
 
-
-
     @FXML
     private MenuItem admLotes, cerrarSesion;
 
+    @FXML
     public void initialize(){
-
-
+        admLotes.setOnAction((e) -> administrarLotes());
+        cerrarSesion.setOnAction((e) -> cerrarSesion());
     }
 
     public void administrarLotes(){
@@ -46,6 +45,7 @@ public class FormularioController {
         }
 
     }
+
     public void cerrarSesion(){ Platform.exit();}
 
 
