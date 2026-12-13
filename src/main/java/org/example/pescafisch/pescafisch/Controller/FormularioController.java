@@ -26,7 +26,7 @@ public class FormularioController {
         try {
             // CARGAR LA VENTANA
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/org/example/crud/view/Principal.fxml")
+                    getClass().getResource("/org/example/crud/view/formulario-lote.fxml")
             );
 
             Parent root = loader.load();

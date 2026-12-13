@@ -11,7 +11,8 @@
         <menus>
           <Menu mnemonicParsing="false" text="Formulario">
             <items>
-              <MenuItem fx:id="admLotes" mnemonicParsing="false" text="Administrar Lotes" />
+              <MenuItem fx:id="admLotes" mnemonicParsing="false" text="Lotes" />
+                  <MenuItem fx:id="agregarLote" mnemonicParsing="false" text="Agregar lote" />
             </items>
           </Menu>
           <Menu mnemonicParsing="false" text="Usuario">
