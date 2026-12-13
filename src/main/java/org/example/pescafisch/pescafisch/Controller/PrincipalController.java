@@ -12,10 +12,12 @@ import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
-import org.example.pescafisch.pescafisch.exception.ReglaException;
+
+import org.example.pescafisch.pescafisch.Exception.ReglaException;
+import org.example.pescafisch.pescafisch.Service.LoteService;
 import org.example.pescafisch.pescafisch.model.Almacen;
 import org.example.pescafisch.pescafisch.model.Lote;
-import org.example.pescafisch.pescafisch.service.LoteService;
+
 
 import java.io.IOException;
 import java.sql.SQLException;
@@ -40,7 +42,7 @@ public class PrincipalController {
     private Button btnNuevo, btnEditar, btnEliminar;
 
     @FXML
-    private TableView<Lote> tblPez;
+    private TableView<Lote> tabla;
 
     @FXML
     private TableColumn<Lote, Lote.TipoLote> colTipo;
@@ -64,7 +66,7 @@ public class PrincipalController {
         colEstado.setCellValueFactory(new PropertyValueFactory<>("estado"));
         colCosto.setCellValueFactory(cellData ->
                 new SimpleStringProperty(formatearCosto(cellData.getValue().calcularCosto())));
-        tblPez.setPlaceholder(new Label("No hay lotes para mostrar."));
+        tabla.setPlaceholder(new Label("No hay lotes para mostrar."));
 
         btnNuevo.setOnAction(event -> abrirFormulario(null));
         btnEditar.setOnAction(event -> editar());
@@ -86,7 +88,6 @@ public class PrincipalController {
             Parent root = loader.load();
 
             FormularioController controller = loader.getController();
-            controller.setLote(lote);
 
             Stage stage = new Stage();
             stage.setTitle(lote == null ? "Nuevo lote" : "Editar lote");
@@ -103,7 +104,7 @@ public class PrincipalController {
     }
 
     private void editar() {
-        Lote seleccionado = tblPez.getSelectionModel().getSelectedItem();
+        Lote seleccionado = tabla.getSelectionModel().getSelectedItem();
         if (seleccionado == null) {
             mostrarError("Selecciona un lote de la tabla para editar.");
             return;
@@ -112,7 +113,7 @@ public class PrincipalController {
     }
 
     private void eliminar() {
-        Lote seleccionado = tblPez.getSelectionModel().getSelectedItem();
+        Lote seleccionado = tabla.getSelectionModel().getSelectedItem();
         if (seleccionado == null) {
             mostrarError("Selecciona un lote de la tabla para eliminar.");
             return;
@@ -168,7 +169,7 @@ public class PrincipalController {
                 resultado.add(lote);
             }
         }
-        tblPez.setItems(resultado);
+        tabla.setItems(resultado);
     }
 
     private String formatearCosto(double costo) {
