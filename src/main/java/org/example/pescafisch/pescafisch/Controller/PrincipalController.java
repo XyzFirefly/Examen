@@ -84,10 +84,11 @@ public class PrincipalController {
     /** Abre el formulario. Si lote es null, registra uno nuevo; si no, lo edita. */
     public void abrirFormulario(Lote lote) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/example/pescafisch/pescafisch/formulario-lote.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/example/pescafisch/pescafisch/Admin-lote.fxml"));
             Parent root = loader.load();
 
-            FormularioController controller = loader.getController();
+            AdminController controller = loader.getController();
+            controller.setLote(lote);
 
             Stage stage = new Stage();
             stage.setTitle(lote == null ? "Nuevo lote" : "Editar lote");

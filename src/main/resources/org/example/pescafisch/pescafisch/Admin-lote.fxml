@@ -217,15 +217,24 @@
 
     <!-- BOTONES INFERIORES -->
     <bottom>
-        <HBox alignment="CENTER_RIGHT" spacing="12.0" styleClass="footer-box">
-            <padding>
-                <Insets bottom="16.0" left="22.0" right="22.0" top="10.0" />
-            </padding>
+        <VBox styleClass="footer-box">
             <children>
-                <Button fx:id="btnCancelar" mnemonicParsing="false" styleClass="btn-secundario" text="Cancelar" />
-                <Button fx:id="btnGuardar" mnemonicParsing="false" styleClass="btn-primario" text="Guardar Lote" />
+                <Label fx:id="lblMensaje" maxWidth="Infinity" wrapText="true">
+                    <VBox.margin>
+                        <Insets left="22.0" right="22.0" top="6.0" />
+                    </VBox.margin>
+                </Label>
+                <HBox alignment="CENTER_RIGHT" spacing="12.0">
+                    <padding>
+                        <Insets bottom="16.0" left="22.0" right="22.0" top="10.0" />
+                    </padding>
+                    <children>
+                        <Button fx:id="btnCancelar" mnemonicParsing="false" styleClass="btn-secundario" text="Cancelar" />
+                        <Button fx:id="btnGuardar" mnemonicParsing="false" styleClass="btn-primario" text="Guardar Lote" />
+                    </children>
+                </HBox>
             </children>
-        </HBox>
+        </VBox>
     </bottom>
 
 </BorderPane>
