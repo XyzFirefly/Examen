@@ -1,0 +1,25 @@
+CREATE DATABASE pescafisch CHARACTER SET utf8mb4;
+USE pescafisch;
+CREATE TABLE almacen (
+codigo VARCHAR(6) PRIMARY KEY, -- ALM-01
+nombre VARCHAR(40) NOT NULL,
+sector VARCHAR(30) NOT NULL,
+telefono CHAR(9) NOT NULL,
+tipo_conservacion VARCHAR(10) NOT NULL -- FRESCO, CONGELADO, AHUMADO
+);
+CREATE TABLE lote (
+codigo VARCHAR(7) PRIMARY KEY, -- PF-0001
+tipo VARCHAR(10) NOT NULL,
+estado VARCHAR(12) NOT NULL,
+especie VARCHAR(15) NOT NULL,
+peso_kg DECIMAL(8,2) NOT NULL,
+fecha_ingreso DATE NOT NULL,
+codigo_almacen VARCHAR(6) NOT NULL,
+dias_captura INT NULL, -- fresco
+tipo_hielo VARCHAR(10) NULL, -- fresco
+temperatura DECIMAL(4,1) NULL, -- congelado
+metodo_congelado VARCHAR(10) NULL, -- congelado
+dias_vida_util INT NULL, -- ahumado
+tipo_ahumado VARCHAR(10) NULL, -- ahumado
+FOREIGN KEY (codigo_almacen) REFERENCES almacen(codigo)
+);
