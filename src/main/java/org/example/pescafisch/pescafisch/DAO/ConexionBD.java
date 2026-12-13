@@ -8,9 +8,6 @@ import java.sql.SQLException;
 import java.util.Properties;
 
 /**
- * Entrega conexiones a MySQL usando los datos de db.properties
- * (src/main/resources/db.properties, que no se sube a GitHub).
- *
  * Contenido esperado de db.properties:
  *   url=jdbc:mysql://localhost:3306/pescafisch
  *   usuario=root
@@ -35,7 +32,7 @@ public class ConexionBD {
     private ConexionBD() {
     }
 
-    /** Abre una conexión nueva. Quien la pida debe cerrarla (try-with-resources). */
+
     public static Connection getConexion() throws SQLException {
         return DriverManager.getConnection(
                 PROPS.getProperty("url"),

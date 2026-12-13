@@ -21,7 +21,7 @@ public class LoteCongelado extends Lote {
         }
     }
 
-    // Rangos (los usa LoteService al validar)
+
     public static final double TEMPERATURA_MIN = -30;
     public static final double TEMPERATURA_MAX = -18;
 

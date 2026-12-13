@@ -72,16 +72,14 @@ public class PrincipalController {
         btnEditar.setOnAction(event -> editar());
         btnEliminar.setOnAction(event -> eliminar());
 
-        // Búsqueda en tiempo real (RF3) y filtro por tipo (I3): los dos llaman a filtrar()
+
         txtBuscar.textProperty().addListener((obs, anterior, actual) -> filtrar());
         cmbTipo.valueProperty().addListener((obs, anterior, actual) -> filtrar());
 
         cargarTabla();
     }
 
-    // ---------------------------------------------------------------- acciones
 
-    /** Abre el formulario. Si lote es null, registra uno nuevo; si no, lo edita. */
     public void abrirFormulario(Lote lote) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/example/pescafisch/pescafisch/Admin-lote.fxml"));
@@ -96,7 +94,7 @@ public class PrincipalController {
             stage.initModality(Modality.APPLICATION_MODAL);
             stage.showAndWait();
 
-            // Cuando se cierra el formulario, se vuelve a leer la tabla
+
             cargarTabla();
 
         } catch (IOException e) {
@@ -120,7 +118,7 @@ public class PrincipalController {
             return;
         }
 
-        // Confirmación antes de eliminar (RF5)
+
         Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION,
                 "¿Seguro que quieres eliminar el lote " + seleccionado.getCodigo() + "?",
                 ButtonType.YES, ButtonType.NO);
@@ -140,6 +138,7 @@ public class PrincipalController {
         }
     }
 
+
     private void cargarTabla() {
         try {
             todos.setAll(service.listarLotes());
@@ -149,6 +148,7 @@ public class PrincipalController {
         }
         filtrar();
     }
+
 
     private void filtrar() {
         String texto = txtBuscar.getText().trim().toLowerCase();

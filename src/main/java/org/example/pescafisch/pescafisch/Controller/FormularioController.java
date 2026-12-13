@@ -32,13 +32,12 @@ public class FormularioController {
 
             Parent root = loader.load();
 
-            // Crear una nueva ventana
+
             Stage ventana = new Stage();
 
             ventana.setTitle("Administracion de Usuarios");
             ventana.setScene(new Scene(root));
 
-            // mostrar la ventana
             ventana.show();
 
         }catch(IOException e){
@@ -56,7 +55,6 @@ public class FormularioController {
 
             Parent root = loader.load();
 
-            // Crear una nueva ventana
             Stage ventana = new Stage();
 
             ventana.setTitle("Administracion de Lotes");

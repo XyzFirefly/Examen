@@ -13,6 +13,7 @@ import java.util.List;
 
 public class LoteDAO {
 
+
     private static final String SELECT_BASE =
             "SELECT l.*, a.nombre AS a_nombre, a.sector AS a_sector, "
                     + "a.telefono AS a_telefono, a.tipo_conservacion AS a_tipo "
@@ -32,7 +33,6 @@ public class LoteDAO {
         }
     }
 
-    /** Actualiza todo menos el código, que identifica el lote y no cambia. */
 
     public void actualizar(Lote lote) throws SQLException {
         String sql = "UPDATE lote SET tipo = ?, estado = ?, especie = ?, peso_kg = ?, "
@@ -114,6 +114,7 @@ public class LoteDAO {
         }
     }
 
+
     private void asignarParametros(PreparedStatement ps, Lote lote) throws SQLException {
         ps.setString(1, lote.getTipo().name());
         ps.setString(2, lote.getEstado().name());
@@ -122,12 +123,12 @@ public class LoteDAO {
         ps.setDate(5, Date.valueOf(lote.getFechaIngreso()));
         ps.setString(6, lote.getAlmacen().getCodigo());
 
-        ps.setNull(7, Types.INTEGER);
-        ps.setNull(8, Types.VARCHAR);
-        ps.setNull(9, Types.DECIMAL);
-        ps.setNull(10, Types.VARCHAR);
-        ps.setNull(11, Types.INTEGER);
-        ps.setNull(12, Types.VARCHAR);
+        ps.setNull(7, Types.INTEGER);   // dias_captura
+        ps.setNull(8, Types.VARCHAR);   // tipo_hielo
+        ps.setNull(9, Types.DECIMAL);   // temperatura
+        ps.setNull(10, Types.VARCHAR);  // metodo_congelado
+        ps.setNull(11, Types.INTEGER);  // dias_vida_util
+        ps.setNull(12, Types.VARCHAR);  // tipo_ahumado
 
         if (lote instanceof LoteFresco f) {
             ps.setInt(7, f.getDiasDesdeCaptura());
