@@ -25,20 +25,19 @@ public class FormularioController {
     public void mostrarLotes(){
 
         try {
-            // CARGAR LA VENTANA
+
             FXMLLoader loader = new FXMLLoader(
                     getClass().getResource("/org/example/pescafisch/pescafisch/Principal.fxml")
             );
 
             Parent root = loader.load();
 
-            // Crear una nueva ventana
+
             Stage ventana = new Stage();
 
             ventana.setTitle("Administracion de Usuarios");
             ventana.setScene(new Scene(root));
 
-            // mostrar la ventana
             ventana.show();
 
         }catch(IOException e){
@@ -56,7 +55,6 @@ public class FormularioController {
 
             Parent root = loader.load();
 
-            // Crear una nueva ventana
             Stage ventana = new Stage();
 
             ventana.setTitle("Administracion de Lotes");

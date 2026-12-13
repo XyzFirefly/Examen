@@ -26,13 +26,13 @@ public class AdminController {
 
     private final LoteService service = new LoteService();
 
-    /** Lote que se está editando; null cuando el formulario registra uno nuevo. */
+
     private Lote enEdicion;
 
-    // ---- Textos y mensajes ----
+
     @FXML private Label lblTituloFormulario, lblMensaje;
 
-    // ---- Datos generales del lote ----
+
     @FXML private TextField txtCodigo, txtPeso;
     @FXML private ComboBox<Lote.TipoLote> cmbTipoLote;
     @FXML private ComboBox<Lote.Estado> cmbEstado;
@@ -40,25 +40,25 @@ public class AdminController {
     @FXML private ComboBox<Almacen> cmbAlmacen;
     @FXML private DatePicker dpFechaIngreso;
 
-    // ---- Datos propios de cada tipo ----
+
     @FXML private VBox boxFresco, boxCongelado, boxAhumado;
     @FXML private TextField txtDiasCaptura, txtTemperatura, txtDiasVidaUtil;
     @FXML private ComboBox<LoteFresco.TipoHielo> cmbTipoHielo;
     @FXML private ComboBox<LoteCongelado.MetodoCongelado> cmbMetodoCongelado;
     @FXML private ComboBox<LoteAhumado.TipoAhumado> cmbTipoAhumado;
 
-    // ---- Panel para registrar un almacén nuevo ----
+
     @FXML private VBox boxNuevoAlmacen;
     @FXML private TextField txtAlmacenCodigo, txtAlmacenNombre, txtAlmacenTelefono;
     @FXML private ComboBox<Almacen.Sector> cmbAlmacenSector;
     @FXML private ComboBox<Lote.TipoLote> cmbAlmacenTipoConservacion;
 
-    // ---- Botones ----
+
     @FXML private Button btnNuevoAlmacen, btnCancelarAlmacen, btnGuardarAlmacen;
     @FXML private Button btnCancelar, btnGuardar;
 
     public void initialize() {
-        // Opciones de cada lista cerrada
+
         cmbTipoLote.setItems(FXCollections.observableArrayList(Lote.TipoLote.values()));
         cmbEstado.setItems(FXCollections.observableArrayList(Lote.Estado.values()));
         cmbEspecie.setItems(FXCollections.observableArrayList(Lote.Especie.values()));
@@ -68,11 +68,11 @@ public class AdminController {
         cmbAlmacenSector.setItems(FXCollections.observableArrayList(Almacen.Sector.values()));
         cmbAlmacenTipoConservacion.setItems(FXCollections.observableArrayList(Lote.TipoLote.values()));
 
-        // Un lote nuevo siempre parte en Recibido y no se puede cambiar
+
         cmbEstado.setValue(Lote.Estado.RECIBIDO);
         cmbEstado.setDisable(true);
 
-        // Al elegir el tipo, solo se habilitan sus datos propios (RF6)
+
         cmbTipoLote.valueProperty().addListener((obs, anterior, actual) -> actualizarCamposPorTipo());
 
         btnNuevoAlmacen.setOnAction(event -> mostrarPanelAlmacen(true));
@@ -86,21 +86,17 @@ public class AdminController {
         cargarAlmacenes();
     }
 
-    /**
-     * La llama PrincipalController justo después de abrir la ventana.
-     * Si lote es null se registra uno nuevo; si no, se cargan sus datos para editarlo.
-     */
+
     public void setLote(Lote lote) {
         if (lote == null) {
             return;
         }
         enEdicion = lote;
 
-        // Primero el tipo: al elegirlo se limpian los datos de los otros tipos
         cmbTipoLote.setValue(lote.getTipo());
-        cmbTipoLote.setDisable(true);      // el tipo no cambia al editar
+        cmbTipoLote.setDisable(true);
         txtCodigo.setText(lote.getCodigo());
-        txtCodigo.setDisable(true);        // el código no es editable
+        txtCodigo.setDisable(true);
         cmbEstado.setValue(lote.getEstado());
         cmbEstado.setDisable(false);
         cmbEspecie.setValue(lote.getEspecie());
@@ -123,7 +119,7 @@ public class AdminController {
         btnGuardar.setText("Guardar Cambios");
     }
 
-    // ---------------------------------------------------------------- acciones
+
 
     private void onGuardar() {
         Lote lote;
@@ -172,9 +168,6 @@ public class AdminController {
         ((Stage) btnCancelar.getScene().getWindow()).close();
     }
 
-    // ---------------------------------------------------------------- apoyo
-
-    /** Arma el lote del tipo elegido con los datos del formulario. */
     private Lote crearDesdeFormulario() {
         Lote.TipoLote tipo = cmbTipoLote.getValue();
         if (tipo == null) {
@@ -185,7 +178,7 @@ public class AdminController {
         double peso = leerDecimal(txtPeso.getText(), "Peso: debe ser un número.");
         LocalDate fecha = dpFechaIngreso.getValue();
         Almacen almacen = cmbAlmacen.getValue();
-        // Un lote nuevo siempre es Recibido; al editar se usa el estado elegido
+
         Lote.Estado estado = (enEdicion == null) ? Lote.Estado.RECIBIDO : cmbEstado.getValue();
 
         if (tipo == Lote.TipoLote.FRESCO) {
@@ -219,10 +212,7 @@ public class AdminController {
         }
     }
 
-    /**
-     * RF6: solo queda habilitado el cuadro del tipo elegido.
-     * Los datos de los otros tipos se bloquean y se borran.
-     */
+
     private void actualizarCamposPorTipo() {
         boolean esFresco = cmbTipoLote.getValue() == Lote.TipoLote.FRESCO;
         boolean esCongelado = cmbTipoLote.getValue() == Lote.TipoLote.CONGELADO;
@@ -254,7 +244,7 @@ public class AdminController {
         }
     }
 
-    /** Elige en el ComboBox el almacén que tenga ese código. */
+
     private void seleccionarAlmacen(String codigo) {
         for (Almacen a : cmbAlmacen.getItems()) {
             if (a.getCodigo().equals(codigo)) {
@@ -264,7 +254,6 @@ public class AdminController {
         }
     }
 
-    /** Muestra u oculta el panel de "Nuevo Almacén". Al ocultarlo, limpia sus campos. */
     private void mostrarPanelAlmacen(boolean mostrar) {
         boxNuevoAlmacen.setVisible(mostrar);
         boxNuevoAlmacen.setManaged(mostrar);
