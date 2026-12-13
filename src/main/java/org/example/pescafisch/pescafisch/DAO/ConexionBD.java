@@ -13,6 +13,7 @@ import java.util.Properties;
  *   usuario=root
  *   clave=su_clave
  */
+
 public class ConexionBD {
 
     private static final Properties PROPS = new Properties();

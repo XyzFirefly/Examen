@@ -21,6 +21,7 @@ public class Almacen {
     }
 
     // Reglas de validación (las usa LoteService)
+
     public static final String FORMATO_CODIGO = "ALM-\\d{2}";
     public static final int NOMBRE_MIN = 3;
     public static final int NOMBRE_MAX = 40;
