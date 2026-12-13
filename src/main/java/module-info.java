@@ -14,5 +14,6 @@ module org.example.pescafisch.pescafisch {
 
     opens org.example.pescafisch.pescafisch to javafx.fxml;
     opens org.example.pescafisch.pescafisch.Controller to javafx.fxml;
+    opens org.example.pescafisch.pescafisch.model to javafx.base;
     exports org.example.pescafisch.pescafisch;
 }
