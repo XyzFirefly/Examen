@@ -9,7 +9,6 @@ target/
 .kotlin/
 
 # Database credentials
-db.properties
 
 # IntelliJ IDEA
 .idea/modules.xml
