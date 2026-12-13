@@ -13,20 +13,21 @@ import java.io.IOException;
 public class FormularioController {
 
     @FXML
-    private MenuItem admLotes, cerrarSesion;
+    private MenuItem admLotes, cerrarSesion, agregarLote;
 
     @FXML
     public void initialize(){
-        admLotes.setOnAction((e) -> administrarLotes());
+        agregarLote.setOnAction(e -> agregarLotes());
+        admLotes.setOnAction((e) -> mostrarLotes());
         cerrarSesion.setOnAction((e) -> cerrarSesion());
     }
 
-    public void administrarLotes(){
+    public void mostrarLotes(){
 
         try {
             // CARGAR LA VENTANA
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/org/example/crud/view/formulario-lote.fxml")
+                    getClass().getResource("/org/example/pescafish/pescafish/formulario-lote.fxml")
             );
 
             Parent root = loader.load();
@@ -38,6 +39,29 @@ public class FormularioController {
             ventana.setScene(new Scene(root));
 
             // mostrar la ventana
+            ventana.show();
+
+        }catch(IOException e){
+            System.out.println("Error: "+e.getMessage());
+        }
+
+    }
+
+    public void agregarLotes(){
+
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/org/example/pescafish/pescafish/Admin-lote.fxml")
+            );
+
+            Parent root = loader.load();
+
+            // Crear una nueva ventana
+            Stage ventana = new Stage();
+
+            ventana.setTitle("Administracion de Lotes");
+            ventana.setScene(new Scene(root));
+
             ventana.show();
 
         }catch(IOException e){
