@@ -47,7 +47,7 @@
       </VBox>
    </top>
 
-   <!-- TABLA CENTRAL (RF2) -->
+
    <center>
       <VBox BorderPane.alignment="CENTER">
          <padding>
@@ -70,7 +70,7 @@
       </VBox>
    </center>
 
-   <!-- BOTONES DE ACCIÓN INFERIORES (RF4 y RF5) -->
+
    <bottom>
       <HBox alignment="CENTER_RIGHT" spacing="12.0" styleClass="footer-box">
          <padding>

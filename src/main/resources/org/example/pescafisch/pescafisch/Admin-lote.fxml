@@ -20,7 +20,7 @@
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="org.example.pescafisch.pescafisch.Controller.AdminController">
 
-    <!-- CABECERA -->
+
     <top>
         <VBox spacing="4.0" styleClass="header-box">
             <padding>
@@ -33,7 +33,7 @@
         </VBox>
     </top>
 
-    <!-- CUERPO DEL FORMULARIO -->
+
     <center>
         <ScrollPane fitToWidth="true" styleClass="form-scroll">
             <content>
@@ -43,7 +43,7 @@
                     </padding>
                     <children>
 
-                        <!-- DATOS GENERALES DEL LOTE -->
+
                         <Label styleClass="seccion-titulo" text="Datos Generales del Lote" />
                         <GridPane hgap="12.0" vgap="10.0">
                             <columnConstraints>
@@ -81,7 +81,7 @@
 
                         <Separator />
 
-                        <!-- ALMACÉN ASIGNADO (RF6) -->
+
                         <Label styleClass="seccion-titulo" text="Almacén de Destino" />
                         <HBox alignment="CENTER_LEFT" spacing="10.0">
                             <children>
@@ -90,7 +90,7 @@
                             </children>
                         </HBox>
 
-                        <!-- PANEL INLINE PARA CREAR ALMACÉN NUEVO (oculto por defecto desde el Controller) -->
+
                         <VBox fx:id="boxNuevoAlmacen" managed="false" spacing="10.0" styleClass="subpanel-box" visible="false">
                             <padding>
                                 <Insets bottom="12.0" left="12.0" right="12.0" top="12.0" />
@@ -137,7 +137,7 @@
 
                         <Separator />
 
-                        <!-- DATOS PROPIOS SEGÚN TIPO DE LOTE -->
+
                         <Label styleClass="seccion-titulo" text="Datos Específicos del Tipo" />
 
                         <!-- 1. FRESCO -->
@@ -163,7 +163,7 @@
                             </children>
                         </VBox>
 
-                        <!-- 2. CONGELADO -->
+
                         <VBox fx:id="boxCongelado" spacing="8.0" styleClass="subpanel-box">
                             <children>
                                 <GridPane hgap="12.0" vgap="10.0">
@@ -186,7 +186,7 @@
                             </children>
                         </VBox>
 
-                        <!-- 3. AHUMADO -->
+
                         <VBox fx:id="boxAhumado" spacing="8.0" styleClass="subpanel-box">
                             <children>
                                 <GridPane hgap="12.0" vgap="10.0">
@@ -215,7 +215,7 @@
         </ScrollPane>
     </center>
 
-    <!-- BOTONES INFERIORES -->
+
     <bottom>
         <VBox styleClass="footer-box">
             <children>
