@@ -27,7 +27,7 @@ public class FormularioController {
         try {
             // CARGAR LA VENTANA
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/org/example/pescafish/pescafish/formulario-lote.fxml")
+                    getClass().getResource("/org/example/pescafisch/pescafisch/Principal.fxml")
             );
 
             Parent root = loader.load();
@@ -51,7 +51,7 @@ public class FormularioController {
 
         try {
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/org/example/pescafish/pescafish/Admin-lote.fxml")
+                    getClass().getResource("/org/example/pescafisch/pescafisch/Admin-lote.fxml")
             );
 
             Parent root = loader.load();
