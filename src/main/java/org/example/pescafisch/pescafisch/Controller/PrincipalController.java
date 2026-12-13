@@ -140,9 +140,6 @@ public class PrincipalController {
         }
     }
 
-    // ---------------------------------------------------------------- apoyo
-
-    /** Vuelve a leer todos los lotes desde la base de datos y los muestra en la tabla. */
     private void cargarTabla() {
         try {
             todos.setAll(service.listarLotes());
@@ -153,7 +150,6 @@ public class PrincipalController {
         filtrar();
     }
 
-    /** Muestra solo los lotes que cumplen el tipo elegido Y el texto buscado. */
     private void filtrar() {
         String texto = txtBuscar.getText().trim().toLowerCase();
         String tipo = cmbTipo.getValue();

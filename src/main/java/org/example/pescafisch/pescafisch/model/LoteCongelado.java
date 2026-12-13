@@ -28,7 +28,7 @@ public class LoteCongelado extends Lote {
     private double temperatura;
     private MetodoCongelado metodoCongelado;
 
-    /** Para registrar un lote nuevo (parte en RECIBIDO). */
+
     public LoteCongelado(String codigo, Especie especie, double pesoKg,
                          LocalDate fechaIngreso, Almacen almacen,
                          double temperatura, MetodoCongelado metodoCongelado) {
@@ -37,7 +37,7 @@ public class LoteCongelado extends Lote {
         this.metodoCongelado = metodoCongelado;
     }
 
-    /** Para cuando el DAO lee un lote de la base de datos. */
+
     public LoteCongelado(String codigo, Especie especie, double pesoKg,
                          LocalDate fechaIngreso, Estado estado, Almacen almacen,
                          double temperatura, MetodoCongelado metodoCongelado) {

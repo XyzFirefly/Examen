@@ -26,7 +26,7 @@ public class Almacen {
     public static final int NOMBRE_MAX = 40;
     public static final String FORMATO_TELEFONO = "\\d{9}";
 
-    private final String codigo;   // no se puede modificar
+    private final String codigo;
     private String nombre;
     private Sector sector;
     private String telefono;
@@ -77,7 +77,7 @@ public class Almacen {
         this.tipoConservacion = tipoConservacion;
     }
 
-    /** Así se muestra en los ComboBox del formulario. */
+
     @Override
     public String toString() {
         return codigo + " - " + nombre;

@@ -25,7 +25,7 @@ public class FormularioController {
     public void mostrarLotes(){
 
         try {
-            // CARGAR LA VENTANA
+
             FXMLLoader loader = new FXMLLoader(
                     getClass().getResource("/org/example/pescafisch/pescafisch/Principal.fxml")
             );

@@ -22,21 +22,21 @@ public class LoteFresco extends Lote implements Perecible {
         }
     }
 
-    // Rangos (los usa LoteService al validar)
+
     public static final int DIAS_MIN = 0;
     public static final int DIAS_MAX = 5;
 
     private int diasDesdeCaptura;
     private TipoHielo tipoHielo;
 
-    /** Para registrar un lote nuevo (parte en RECIBIDO). */
+
     public LoteFresco(String codigo, Especie especie, double pesoKg, LocalDate fechaIngreso, Almacen almacen, int diasDesdeCaptura, TipoHielo tipoHielo) {
         super(codigo, especie, pesoKg, fechaIngreso, almacen);
         this.diasDesdeCaptura = diasDesdeCaptura;
         this.tipoHielo = tipoHielo;
     }
 
-    /** Para cuando el DAO lee un lote de la base de datos. */
+
     public LoteFresco(String codigo, Especie especie, double pesoKg, LocalDate fechaIngreso, Estado estado, Almacen almacen, int diasDesdeCaptura, TipoHielo tipoHielo) {
         super(codigo, especie, pesoKg, fechaIngreso, estado, almacen);
         this.diasDesdeCaptura = diasDesdeCaptura;

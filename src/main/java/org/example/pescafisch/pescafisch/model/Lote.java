@@ -68,22 +68,21 @@ public abstract class Lote {
         }
     }
 
-    // ---------- Constantes de validación (las usa LoteService) ----------
 
     public static final String FORMATO_CODIGO = "PF-\\d{4}";
     public static final double PESO_MINIMO_EXCLUSIVO = 0;
     public static final double PESO_MAXIMO = 5000;
 
-    // ---------- Atributos comunes ----------
 
-    private final String codigo;          // no se puede modificar: sin setCodigo
+
+    private final String codigo;
     private Especie especie;
     private double pesoKg;
     private LocalDate fechaIngreso;
     private Estado estado;
     private Almacen almacen;
 
-    /** Constructor para registrar un lote nuevo: siempre parte en RECIBIDO. */
+
     protected Lote(String codigo, Especie especie, double pesoKg, LocalDate fechaIngreso, Almacen almacen) {
         this(codigo, especie, pesoKg, fechaIngreso, Estado.RECIBIDO, almacen);
     }
@@ -98,15 +97,13 @@ public abstract class Lote {
         this.almacen = almacen;
     }
 
-    // ---------- Comportamiento que define cada subclase ----------
 
-    /** Costo estimado de almacenamiento en pesos chilenos (C2). */
     public abstract double calcularCosto();
 
-    /** Tipo concreto del lote (para la tabla, el filtro y la BD). */
+
     public abstract TipoLote getTipo();
 
-    // ---------- Getters y setters ----------
+
 
     public String getCodigo() {
         return codigo;

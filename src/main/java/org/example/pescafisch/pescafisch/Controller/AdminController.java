@@ -219,10 +219,6 @@ public class AdminController {
         }
     }
 
-    /**
-     * RF6: solo queda habilitado el cuadro del tipo elegido.
-     * Los datos de los otros tipos se bloquean y se borran.
-     */
     private void actualizarCamposPorTipo() {
         boolean esFresco = cmbTipoLote.getValue() == Lote.TipoLote.FRESCO;
         boolean esCongelado = cmbTipoLote.getValue() == Lote.TipoLote.CONGELADO;
@@ -254,7 +250,7 @@ public class AdminController {
         }
     }
 
-    /** Elige en el ComboBox el almacén que tenga ese código. */
+
     private void seleccionarAlmacen(String codigo) {
         for (Almacen a : cmbAlmacen.getItems()) {
             if (a.getCodigo().equals(codigo)) {
@@ -264,7 +260,7 @@ public class AdminController {
         }
     }
 
-    /** Muestra u oculta el panel de "Nuevo Almacén". Al ocultarlo, limpia sus campos. */
+
     private void mostrarPanelAlmacen(boolean mostrar) {
         boxNuevoAlmacen.setVisible(mostrar);
         boxNuevoAlmacen.setManaged(mostrar);

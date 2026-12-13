@@ -9,13 +9,7 @@ import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.List;
 
-/**
- * Validaciones (C7) y reglas de negocio: compatibilidad lote-almacén,
- * R2 (máximo de lotes por almacén) y R3 (capacidad por tipo).
- *
- * Los controladores llaman a esta clase, nunca a los DAO directamente.
- * Cada error de validación lanza ReglaException con un mensaje para el usuario.
- */
+
 public class LoteService {
 
     public static final int MAX_LOTES_POR_ALMACEN = 5;
@@ -23,7 +17,6 @@ public class LoteService {
     private final LoteDAO loteDAO = new LoteDAO();
     private final AlmacenDAO almacenDAO = new AlmacenDAO();
 
-    // ---------- Consultas ----------
 
     public List<Lote> listarLotes() throws SQLException {
         return loteDAO.listar();
@@ -68,8 +61,6 @@ public class LoteService {
         almacenDAO.insertar(a);
     }
 
-    // ---------- Lotes: registrar, editar, eliminar ----------
-
     public void registrarLote(Lote lote) throws ReglaException, SQLException {
         validarDatosComunes(lote);
         validarDatosPropios(lote);
@@ -81,7 +72,7 @@ public class LoteService {
         loteDAO.insertar(lote);
     }
 
-    /** El código no cambia: identifica el lote que se está editando. */
+
     public void editarLote(Lote lote) throws ReglaException, SQLException {
         validarDatosComunes(lote);
         validarDatosPropios(lote);
@@ -99,7 +90,6 @@ public class LoteService {
         loteDAO.eliminar(codigo);
     }
 
-    // ---------- Validaciones de formato, vacíos y rangos ----------
 
     private void validarDatosComunes(Lote l) throws ReglaException {
         if (l.getCodigo() == null || l.getCodigo().isBlank()) {
@@ -164,25 +154,23 @@ public class LoteService {
         }
     }
 
-    // ---------- Reglas de negocio ----------
 
-    /** Se usa tanto al registrar como al editar. */
     private void validarReglasDeNegocio(Lote lote) throws ReglaException, SQLException {
-        // Se vuelve a leer el almacén desde la BD para no confiar en datos desactualizados.
+
         Almacen almacen = almacenDAO.buscarPorCodigo(lote.getAlmacen().getCodigo());
         if (almacen == null) {
             throw new ReglaException("El almacén " + lote.getAlmacen().getCodigo()
                     + " no está registrado.");
         }
 
-        // Compatibilidad entre el tipo de lote y el tipo de conservación del almacén.
+
         if (lote.getTipo() != almacen.getTipoConservacion()) {
             throw new ReglaException("El almacén " + almacen.getCodigo() + " es de tipo "
                     + almacen.getTipoConservacion() + " y no puede recibir un lote "
                     + lote.getTipo() + ".");
         }
 
-        // R2: máximo de lotes por almacén, contando todos los estados (incluso Despachado).
+
         int enAlmacen = loteDAO.contarPorAlmacen(almacen.getCodigo(), lote.getCodigo());
         if (enAlmacen >= MAX_LOTES_POR_ALMACEN) {
             throw new ReglaException("El almacén " + almacen.getCodigo() + " ya tiene "
@@ -190,7 +178,7 @@ public class LoteService {
                     + MAX_LOTES_POR_ALMACEN + " (se cuentan también los despachados).");
         }
 
-        // R3: capacidad por tipo, sin contar los Despachados.
+
         if (lote.getEstado() != Lote.Estado.DESPACHADO) {
             int activos = loteDAO.contarActivosPorTipo(lote.getTipo(), lote.getCodigo());
             int capacidad = lote.getTipo().getCapacidad();
